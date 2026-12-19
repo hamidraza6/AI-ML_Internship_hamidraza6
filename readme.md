@@ -1,187 +1,286 @@
-# AI/ML Internship – Week 1: Data Analysis
+# AI/ML Internship – Week 1: Data Analysis & Feature Engineering
 
-Welcome to my AI/ML Internship repository! This repository documents my practical learning journey, daily progress, and hands-on activities in Data Analysis, Artificial Intelligence, and Machine Learning.
+**Student:** Hamid Raza  
+**Roll Number:** 24AI61  
+**Program:** BS Artificial Intelligence  
+**Semester:** 5th Semester  
+**University:** QUEST Nawabshah  
+**Week:** 01  
+**Focus:** Data Analysis, Data Quality, Statistical Analysis, Visualization & Feature Engineering
 
-Currently, I am working on **Week 1: Data Analysis**.
+---
 
-## 👨‍💻 About Me
+## Project Overview
 
-- **Name:** Hamid Raza
-- **Degree:** BS Artificial Intelligence
-- **University:** QUEST Nawabshah
-- **Semester:** 5th Semester
-- **Career Interest:** Data Analyst → Data Scientist → Machine Learning Engineer
+This project is part of my AI/ML internship Week 1 work. It focuses on developing a complete data analysis and preprocessing workflow using the **Student Performance Dataset**.
 
-## 📅 Work Completed – 18 December 2026
+The main objective is to understand the dataset, identify data quality issues, perform exploratory data analysis, apply statistical techniques, engineer meaningful features, and prepare leakage-safe datasets for machine learning.
 
-Today, I completed the initial development environment setup and prepared my Week 1 Data Analysis project.
+## Objectives
 
-### 1. Python Environment Setup
-- Installed and configured Python 3.10.
-- Created a virtual environment named `.venv`.
-- Configured the project environment in VS Code.
+- Perform Advanced Exploratory Data Analysis (EDA).
+- Build a reusable data profiling function.
+- Analyze missing values, duplicates, outliers, skewness and kurtosis.
+- Implement reusable data cleaning and imputation techniques.
+- Perform statistical hypothesis testing.
+- Create meaningful visualizations and interactive charts.
+- Engineer new features from existing student information.
+- Build separate preprocessing pipelines.
+- Prevent data leakage using train/test separation.
+- Compare machine learning baselines using cross-validation.
 
-### 2. Data Science Libraries Installation
+## Dataset
 
-Successfully installed the following Python libraries:
+**Dataset:** Student Performance Dataset  
+**File:** `student-mat.csv`  
+**Source:** UCI Student Performance Dataset
 
-- NumPy
+The dataset contains information about students, including:
+
+- Demographic information
+- Family background
+- Study time and absences
+- Social activities
+- Previous academic grades
+- Final grade (`G3`)
+
+**Original dataset dimensions:** 395 rows × 33 columns.
+
+## Tasks Completed
+
+### Task 01 – Advanced Exploratory Data Analysis
+
+- Loaded and explored the Student Performance Dataset.
+- Configured Pandas display settings.
+- Created a reusable `profile(df)` function.
+- Classified columns as numeric, binary, nominal or ordinal.
+- Analyzed unique values and missing percentages.
+- Calculated skewness and kurtosis.
+- Explored distributions and relationships between variables.
+- Investigated academic performance patterns.
+
+### Task 02 – Data Quality & Reusable Cleaning Function
+
+Developed a reusable `clean_data(df)` function in `cleaning.py`.
+
+Implemented:
+
+- Duplicate detection and removal.
+- Range validation for academic grades and demographic variables.
+- Missing-value handling.
+- Median imputation for numerical columns.
+- Mode imputation for categorical columns.
+- Data validation after cleaning.
+- Exported the cleaned dataset.
+
+**Output:** `student_clean.csv`
+
+### Task 03 – Data Visualization & Statistical Analysis
+
+Performed statistical analysis to understand factors associated with student performance.
+
+Key analyses:
+
+- Descriptive statistics.
+- Correlation analysis.
+- Distribution analysis.
+- Heatmap and pairplot visualizations.
+- Interactive G2 vs G3 visualization using Plotly.
+- Pass/Fail classification (`G3 >= 10`).
+- Independent statistical tests and hypothesis testing.
+
+**Important findings:**
+
+| Analysis | Result |
+|---|---|
+| Total students | 395 |
+| Passed students | 265 (67.09%) |
+| Failed students | 130 (32.91%) |
+| Mean final grade (G3) | 10.415 |
+| Median final grade (G3) | 11 |
+| G2 and G3 correlation | 0.905 |
+| G1 and G3 correlation | 0.801 |
+
+Statistical tests included:
+
+- Welch's t-test
+- Mann–Whitney U test
+- One-way ANOVA
+- Chi-square test
+- Pearson correlation
+
+### Task 04 – Feature Engineering & Leakage-Safe Preprocessing
+
+Created six engineered features:
+
+1. `avg_alcohol`
+2. `parent_edu`
+3. `support_count`
+4. `grade_trend`
+5. `absences_bin`
+6. `social_index`
+
+Implemented a Scikit-learn `ColumnTransformer` with:
+
+- StandardScaler for numerical features.
+- OneHotEncoder for binary and nominal features.
+- OrdinalEncoder for ordinal features.
+
+Created two feature sets:
+
+**Set A – Grade-Inclusive Model**
+- Includes G1 and G2.
+- Includes grade trend.
+- Suitable when previous academic grades are available at prediction time.
+
+**Set B – Early Prediction Model**
+- Excludes G1, G2 and grade trend.
+- Uses other student information for earlier prediction.
+
+### Train/Test Split
+
+- Training data: 80%
+- Testing data: 20%
+- Random state: 42
+- Stratified splitting.
+- Same train/test indices for both feature sets.
+- Preprocessing fitted only on training data.
+
+### Cross-Validation Results
+
+5-Fold Stratified Cross-Validation:
+
+| Feature Set | Model | Accuracy | F1 Score |
+|---|---|---:|---:|
+| Set A | Dummy Classifier | 0.6709 | 0.8030 |
+| Set A | Logistic Regression | 0.9114 | 0.9341 |
+| Set B | Dummy Classifier | 0.6709 | 0.8030 |
+| Set B | Logistic Regression | 0.6901 | 0.7853 |
+
+**Observation:** Set A achieved stronger results because previous academic grades are highly correlated with final performance. Set B represents an earlier prediction scenario and does not rely on those grades.
+
+These are cross-validation results, not final independent test-set performance.
+
+## Project Structure
+
+```text
+AI-ML_Internship_hamidraza6/
+│
+├── readme.md
+│
+└── Week1_Data_Analysis/
+    │
+    ├── data/
+    │   ├── student-mat.csv
+    │   ├── student_clean.csv
+    │   └── interactive_g2_g3.html
+    │
+    ├── notebooks/
+    │   ├── Day_1.ipynb
+    │   ├── Task01_Advanced_EDA.ipynb
+    │   ├── Task02_Data_Quality.ipynb
+    │   ├── Task03_Visualization_Stats.ipynb
+    │   ├── Task04_Feature_Pipeline.ipynb
+    │   └── cleaning.py
+    │
+    └── outputs/
+        ├── feature_names_set_A.txt
+        ├── feature_names_set_B.txt
+        ├── preprocessor_set_A.joblib
+        ├── preprocessor_set_B.joblib
+        ├── processed_test_set_A.csv
+        ├── processed_test_set_B.csv
+        ├── processed_train_set_A.csv
+        └── processed_train_set_B.csv
+```
+
+*Note: The structure shows the expected raw dataset location; add `student-mat.csv` if it is not already present in the repository.*
+
+## Technologies & Libraries
+
+- Python 3.10
+- Jupyter Notebook
 - Pandas
+- NumPy
 - Matplotlib
 - Seaborn
 - Plotly
 - SciPy
 - Scikit-learn
-- Jupyter
+- Joblib
+- Git & GitHub
+- VS Code
 
-### 3. Library Verification
+## Environment Setup
 
-- Created a Jupyter Notebook (`.ipynb`) for environment testing.
-- Imported all required Python libraries.
-- Verified library imports successfully.
-- Checked the installed library versions.
-
-**Result:** All required libraries were imported successfully.
-
-### 4. Dataset Organization
-- Downloaded and added the `student-mat.csv` dataset.
-- Organized the dataset inside the `data` directory.
-- Prepared the dataset for Data Analysis practice.
-
-### 5. Project Configuration
-- Created `.gitignore` to exclude unnecessary files.
-- Generated `requirements.txt` using `pip freeze`.
-- Configured project dependencies.
-
-### 6. Jupyter Notebook Organization
-- Created the `notebooks` directory.
-- Organized the notebook as `Day_1.ipynb`.
-- Corrected the notebook location and project structure.
-
-### 7. Git & GitHub
-- Created and configured the GitHub repository.
-- Created the initial Git commit.
-- Committed the updated notebook structure.
-- Connected the local project with GitHub.
-- Successfully pushed the project to the `main` branch.
-
-## 🛠️ Technologies & Tools
-
-| Technology | Purpose |
-|---|---|
-| Python 3.10 | Programming |
-| NumPy | Numerical Computing |
-| Pandas | Data Analysis |
-| Matplotlib | Data Visualization |
-| Seaborn | Statistical Visualization |
-| Plotly | Interactive Visualization |
-| SciPy | Scientific Computing |
-| Scikit-learn | Machine Learning |
-| Jupyter Notebook | Practical Exercises |
-| Google Colab | Notebook Execution |
-| VS Code | Development Environment |
-| Git & GitHub | Version Control |
-
-## 📂 Project Structure
-
-```text
-AI-ML_Internship_hamidraza6/
-│
-├── .gitignore
-├── README.md
-├── requirements.txt
-│
-└── Week1_Data_Analysis/
-    │
-    ├── data/
-    │   └── student-mat.csv
-    │
-    └── notebooks/
-        └── Day_1.ipynb
-```
-
-## 📊 Dataset Information
-
-**Dataset:** Student Performance Dataset (`student-mat.csv`)
-
-This dataset contains student-related information and academic performance records.
-
-The dataset will be used for practical exercises involving:
-
-- Data loading and inspection
-- Understanding rows and columns
-- Checking data types
-- Identifying missing values
-- Detecting duplicate records
-- Statistical analysis
-- Exploratory Data Analysis (EDA)
-- Data visualization
-
-## ⚙️ Environment Setup
-
-### 1. Clone Repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/hamidraza6/AI-ML_Internship_hamidraza6.git
 ```
 
-### 2. Navigate to Project Directory
+Navigate to the project:
 
 ```bash
 cd AI-ML_Internship_hamidraza6
 ```
 
-### 3. Create Virtual Environment
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-### 4. Activate Environment (Windows)
+Activate on Windows PowerShell:
 
 ```powershell
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 ```
 
-### 5. Install Dependencies
+Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+pip install pandas numpy matplotlib seaborn plotly scipy scikit-learn joblib jupyter ipykernel
 ```
 
-## 📈 Internship Progress
+Start Jupyter:
 
-| Activity | Status |
-|---|---|
-| Python 3.10 Installation | Completed |
-| Virtual Environment Setup | Completed |
-| Required Libraries Installation | Completed |
-| Library Import Verification (`.ipynb`) | Completed |
-| Library Version Verification | Completed |
-| Dataset Organization | Completed |
-| `.gitignore` Configuration | Completed |
-| `requirements.txt` Generation | Completed |
-| Jupyter Notebook Organization | Completed |
-| Git Repository Setup | Completed |
-| GitHub Initial Push | Completed |
-| Data Analysis Exercises | In Progress |
+```bash
+jupyter notebook
+```
 
-## 🎯 Upcoming Tasks
+## Key Learning Outcomes
 
-- Load the Student Performance Dataset using Pandas.
-- Understand the dataset structure and dimensions.
-- Perform initial data inspection.
-- Identify missing values and duplicate records.
-- Calculate descriptive statistics.
-- Perform Exploratory Data Analysis (EDA).
-- Create meaningful data visualizations.
+Through this week's work, I practiced:
 
-## 🔗 GitHub Repository
+- Understanding real-world datasets.
+- Writing reusable Python functions.
+- Performing advanced EDA.
+- Identifying and handling data quality issues.
+- Applying statistical hypothesis testing.
+- Interpreting statistical results.
+- Creating meaningful data visualizations.
+- Performing feature engineering.
+- Building Scikit-learn preprocessing pipelines.
+- Avoiding data leakage.
+- Evaluating models using stratified cross-validation.
+- Organizing reproducible data science projects.
 
-[AI-ML Internship – Hamid Raza](https://github.com/hamidraza6/AI-ML_Internship_hamidraza6)
+## Week 1 Progress
+
+- [x] Task 01 – Advanced EDA
+- [x] Task 02 – Data Quality & Cleaning
+- [x] Task 03 – Visualization & Statistical Analysis
+- [x] Task 04 – Feature Engineering & Preprocessing
+
+## Author
+
+**Hamid Raza**  
+BS Artificial Intelligence – 5th Semester  
+QUEST Nawabshah
+
+**GitHub:** https://github.com/hamidraza6
 
 ---
 
-**Current Focus:** Week 1 – Data Analysis
-
-*Learning by Doing | Building Practical Skills | Growing in Data Science and AI/ML*
+*This repository documents my practical learning journey in Data Science and Artificial Intelligence, with a focus on building industry-oriented skills through hands-on projects.*
